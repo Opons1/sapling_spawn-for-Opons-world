@@ -1,5 +1,7 @@
 globals = {
     "globals",
     "core",
-    "sapling_spawn"
+    "sapling_spawn",
+    "ItemStack",
+    "vizlib"
 }

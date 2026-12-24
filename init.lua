@@ -36,14 +36,16 @@ function sapling_spawn.spawn_saplings(pos, _)
 	if not light or light < 13 then
 		return
 	end
-
-	-- There must be tree nearby and no repellant nearby
+	--repellant
+	if sapling_spawn.get_mapblock_key(above) == "true" then
+		return
+	end
+	-- There must be tree nearby and no repellant nearby--TODO: REMOVE DEPRACATED CHECK
 	local proximity = 15
 	if not core.find_node_near(pos, proximity, {"group:tree"})
 		or core.find_node_near(pos, proximity, {"group:tree_repellant"}) then
 		return
 	end
-
 
 	local pos0 = {x = pos.x - 9, y = pos.y - 3, z = pos.z - 9}
 	local pos1 = {x = pos.x + 9, y = pos.y + 3, z = pos.z + 9}
@@ -54,7 +56,7 @@ function sapling_spawn.spawn_saplings(pos, _)
 	end
 
 	-- Observe a maximum density of saplings.
-	if #core.find_nodes_in_area(pos0, pos1, {"group:sapling"}) >= 3 then
+	if #core.find_nodes_in_area(pos0, pos1, {"group:sapling"}) >= 300 then --3
 		return
 	end
 
@@ -74,8 +76,8 @@ core.register_abm({
 	nodenames = {"group:soil"},
 	neighbors = {"group:soil"},
 	without_neighbors = {"group:tree"},
-	interval = 240,
-	chance = 4000,
+	interval = 240,--240
+	chance = 4000,--4000
 	action = function(...)
 		sapling_spawn.spawn_saplings(...)
 	end,
