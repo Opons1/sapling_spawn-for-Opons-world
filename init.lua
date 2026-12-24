@@ -6,7 +6,7 @@ sapling_spawn = {}
 
 
 -- Tree name -> sapling name lookup table
-sapling_ref = {}
+sapling_spawn.ref = {}
 
 
 -- Load support for other mods' trees
@@ -17,12 +17,12 @@ dofile(modpath.."/nodes.lua")
 
 
 -- Spawn saplings
-function sapling_spawn.spawn_saplings(pos, node)
+function sapling_spawn.spawn_saplings(pos, _)
 	-- This block needs to be soil.
 	if core.get_item_group(core.get_node(pos).name, "soil") == 0 then
 		return
 	end
-	
+
 	-- Block above needs to be air.
 	local above = {x = pos.x, y = pos.y + 1, z = pos.z}
     local name = core.get_node(above).name
@@ -30,25 +30,21 @@ function sapling_spawn.spawn_saplings(pos, node)
     if name ~= "air" and name ~= "default:snow" then
 	    return
     end
-	
-	-- The block cannot be underwater.
-	if core.get_node(above).name == "default:water_source" or core.get_node(above).name == "default:river_water_source" then
-		return
-	end
-	
+
 	-- Is it bright enough?
 	local light = core.get_node_light(above)
 	if not light or light < 13 then
 		return
 	end
-	
+
 	-- There must be tree nearby and no repellant nearby
 	local proximity = 15
-	if not core.find_node_near(pos, proximity, {"group:tree"}) or core.find_node_near(pos, proximity, {"group:tree_repellant"}) then
+	if not core.find_node_near(pos, proximity, {"group:tree"})
+		or core.find_node_near(pos, proximity, {"group:tree_repellant"}) then
 		return
 	end
-	
-	
+
+
 	local pos0 = {x = pos.x - 9, y = pos.y - 3, z = pos.z - 9}
 	local pos1 = {x = pos.x + 9, y = pos.y + 3, z = pos.z + 9}
 	-- Observe a maximum density of trees.
@@ -56,19 +52,19 @@ function sapling_spawn.spawn_saplings(pos, node)
 	if #core.find_nodes_in_area(pos0, pos1, {"group:tree"}) >= 250 then
 		return
 	end
-	
+
 	-- Observe a maximum density of saplings.
 	if #core.find_nodes_in_area(pos0, pos1, {"group:sapling"}) >= 3 then
 		return
 	end
-	
+
 	-- Choose a meaningful sapling species.
 	local nearest_tree = core.find_node_near(pos, proximity, {"group:tree"})
-	local sapling_name = sapling_ref[core.get_node(nearest_tree).name]
-	
+	local sapling_name = sapling_spawn.ref[core.get_node(nearest_tree).name]
+
 	-- If this tree isn't in the reference table, then bail.
 	if sapling_name == nil then return end
-	
+
 	-- If everything worked, place a sapling.
 	core.set_node(above, {name = sapling_name})
 end
