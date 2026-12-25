@@ -67,6 +67,16 @@ core.register_node("sapling_spawn:repellant", {
 --depracated
 core.register_node("sapling_spawn:tree_repellant", {
     description = "Tree Repellant (Depracated) \n" .. core.colorize("#84bac1ff", "Prevents saplings from spreading nearby"),
-    groups = {oddly_breakable_by_hand = 1, tree_repellant = 1},
+    groups = {oddly_breakable_by_hand = 1, tree_repellant = 1, not_in_creative_inventory = 1},
     tiles = {"tree_repellant.png"}
+})
+
+core.register_craft({
+    type = "shaped",
+    output = "sapling_spawn:repellant",
+    recipe = {
+        {"group:wood", "default:diamond", "group:wood"},
+        {"default:ingot_steel", "group:sapling", "default:ingot_steel"},
+        {"group:wood", "dye:red", "group:wood"},
+    },
 })
